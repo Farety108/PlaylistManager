@@ -87,11 +87,11 @@ namespace PlaylistManager.UI
             this.pluginMetadata = pluginMetadata.Value;
             this.bsmlParser = bsmlParser;
 
-            levelPacksSprite = BeatSaberMarkupLanguage.Utilities.FindSpriteInAssembly("PlaylistManager.Icons.LevelPacks.png");
-            customPacksSprite = BeatSaberMarkupLanguage.Utilities.FindSpriteInAssembly("PlaylistManager.Icons.CustomPacks.png");
-            playlistsSprite = BeatSaberMarkupLanguage.Utilities.FindSpriteInAssembly("PlaylistManager.Icons.Playlists.png");
-            foldersSprite = BeatSaberMarkupLanguage.Utilities.FindSpriteInAssembly("PlaylistManager.Icons.Folders.png");
-            folderIcon = BeatSaberMarkupLanguage.Utilities.FindSpriteInAssembly("PlaylistManager.Icons.FolderIcon.png");
+            levelPacksSprite = Utilities.SpriteLoader.FromResource("PlaylistManager.Icons.LevelPacks.png");
+            customPacksSprite = Utilities.SpriteLoader.FromResource("PlaylistManager.Icons.CustomPacks.png");
+            playlistsSprite = Utilities.SpriteLoader.FromResource("PlaylistManager.Icons.Playlists.png");
+            foldersSprite = Utilities.SpriteLoader.FromResource("PlaylistManager.Icons.Folders.png");
+            folderIcon = Utilities.SpriteLoader.FromResource("PlaylistManager.Icons.FolderIcon.png");
 
             tableCells = new List<CustomListTableData.CustomCellInfo>();
             folderMode = FolderMode.None;
@@ -478,16 +478,14 @@ namespace PlaylistManager.UI
         private FolderCell GetCell()
         {
             var tableCell = customListTableData.TableView.DequeueReusableCellForIdentifier(kReuseIdentifier);
-            FolderCell? folderCell = null;
-
             if (tableCell == null)
             {
                 tableCell = customListTableData.GetBoxTableCell();
                 tableCell.reuseIdentifier = kReuseIdentifier;
-                folderCell = tableCell.gameObject.AddComponent<FolderCell>();
+                return tableCell.gameObject.AddComponent<FolderCell>();
             }
 
-            return folderCell ? folderCell : tableCell.GetComponent<FolderCell>();
+            return tableCell.GetComponent<FolderCell>();
         }
 
         public float CellSize(int idx) => 15;

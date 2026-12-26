@@ -9,7 +9,6 @@ using SiraUtil.Web;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
-using System.IO;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
@@ -31,6 +30,7 @@ namespace PlaylistManager.UI
         private readonly PlaylistDetailsViewController playlistDetailsViewController;
         private readonly AnnotatedBeatmapLevelCollectionsViewController annotatedBeatmapLevelCollectionsViewController;
         private readonly Loader loader;
+        private readonly CustomLevelLoader customLevelLoader;
         private readonly PluginMetadata pluginMetadata;
         private readonly BSMLParser bsmlParser;
 
@@ -49,7 +49,7 @@ namespace PlaylistManager.UI
         private readonly Transform syncButtonTransform;
 
         internal PlaylistDetailViewButtonsController(IHttpService siraHttpService, PlaylistSequentialDownloader playlistDownloader, LevelPackDetailViewController levelPackDetailViewController,
-            PopupModalsController popupModalsController, PlaylistDetailsViewController playlistDetailsViewController, AnnotatedBeatmapLevelCollectionsViewController annotatedBeatmapLevelCollectionsViewController, Loader loader, UBinder<Plugin, PluginMetadata> pluginMetadata, BSMLParser bsmlParser)
+            PopupModalsController popupModalsController, PlaylistDetailsViewController playlistDetailsViewController, AnnotatedBeatmapLevelCollectionsViewController annotatedBeatmapLevelCollectionsViewController, Loader loader, CustomLevelLoader customLevelLoader, UBinder<Plugin, PluginMetadata> pluginMetadata, BSMLParser bsmlParser)
         {
             this.siraHttpService = siraHttpService;
             this.playlistDownloader = playlistDownloader;
@@ -58,6 +58,7 @@ namespace PlaylistManager.UI
             this.playlistDetailsViewController = playlistDetailsViewController;
             this.annotatedBeatmapLevelCollectionsViewController = annotatedBeatmapLevelCollectionsViewController;
             this.loader = loader;
+            this.customLevelLoader = customLevelLoader;
             this.pluginMetadata = pluginMetadata.Value;
             this.bsmlParser = bsmlParser;
         }
@@ -122,7 +123,7 @@ namespace PlaylistManager.UI
 
             var levelPaths = selectedPlaylist.BeatmapLevels
                 .Where(l => !l.hasPrecalculatedData)
-                .Select(l => SongCore.Collections.GetLoadedSaveData(l.levelID)?.customLevelFolderInfo.folderPath)
+                .Select(l => customLevelLoader._loadedBeatmapSaveData.TryGetValue(l.levelID, out var data) ? data.customLevelFolderInfo.folderPath : null)
                 .Where(p => p != null)
                 .ToList();
             await loader.DeleteSongsAsync(levelPaths);
@@ -244,7 +245,6 @@ namespace PlaylistManager.UI
             var tokenSource = new CancellationTokenSource();
 
             popupModalsController.ShowOkModal(rootTransform, "Syncing Playlist", () => tokenSource.Cancel(), "Cancel");
-            Stream playlistStream = null;
 
             try
             {

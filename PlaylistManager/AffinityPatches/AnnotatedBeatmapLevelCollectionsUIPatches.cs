@@ -92,7 +92,7 @@ namespace PlaylistManager.AffinityPatches
                 toMove -= 0.5f;
             }
 
-            __result = Math.Clamp(toMove, -maxMove, maxMove) * __instance._columnWidth;
+            __result = Mathf.Clamp(toMove, -maxMove, maxMove) * __instance._columnWidth;
         }
 
         [AffinityPatch(typeof(AnnotatedBeatmapLevelCollectionsGridViewAnimator), nameof(AnnotatedBeatmapLevelCollectionsGridViewAnimator.AnimateOpen))]

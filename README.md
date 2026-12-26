@@ -20,11 +20,17 @@ Load, Create, Edit, Organize Playlists and Download their Songs in Beat Saber.
 - Download missing songs in playlists
 - Sync some playlists with the internet (example map pools)
 
-## Download
-Download the latest version of the mod (v1.6.4) [here](https://github.com/rithik-b/PlaylistManager/releases/tag/1.6.4 "here").
-To install, move the dll to your Plugins folder.
+## Beat Saber 1.44.1 (PC)
 
-**SongCore**, **BeatSaverSharp**, **BeatSaberMarkupLanguage (BSML)**, **SiraUtil** and **BeatSaberPlaylistsLib** are required for this mod, so please download the latest version from ModAssistant.
+Install BSIPA and the dependencies listed in [manifest.json](PlaylistManager/manifest.json) for this game version. Include both the DLLs in Libs and the manifests in Plugins for BeatSaberPlaylistsLib and SixLabors.ImageSharp.
+
+Build with the .NET SDK from the repository root in PowerShell.
+
+```powershell
+dotnet build PlaylistManager/PlaylistManager.csproj -c Release "-p:BeatSaberDir=C:\Games\Beat Saber" -p:DisableCopyToGame=true
+```
+
+Replace the example path with your modded game directory. Copy only `PlaylistManager/bin/Release/net48/PlaylistManager.dll` into the game's `Plugins` folder.
 
 ## Usage instructions
 To view instructions on how to access all the features of the mod, [click here.](https://github.com/rithik-b/PlaylistManager/blob/master/Guides/GettingStarted.md)
