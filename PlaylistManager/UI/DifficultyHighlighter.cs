@@ -19,7 +19,7 @@ namespace PlaylistManager.UI
         private readonly SegmentedControl _beatmapDifficultySegmentedControl;
 
         private string SelectedCharacteristicName =>
-#if BS_145_OR_NEWER
+#if BS_1442_OR_NEWER
             _beatmapCharacteristicSegmentedControlController.selectedBeatmapCharacteristic.SerializedName();
 #else
             _beatmapCharacteristicSegmentedControlController.selectedBeatmapCharacteristic.serializedName;

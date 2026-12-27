@@ -15,7 +15,7 @@
     <PropertyGroup Condition="!Exists('$(BeatSaberDir)\Beat Saber_Data\Managed\Interactable.dll')">
         <ModernGame>true</ModernGame>
         <DisableImplicitFrameworkReferences>true</DisableImplicitFrameworkReferences>
-        <DefineConstants>$(DefineConstants);BS_145_OR_NEWER</DefineConstants>
+        <DefineConstants>$(DefineConstants);BS_1442_OR_NEWER</DefineConstants>
         <FrameworkPathOverride>$(BeatSaberDir)\Beat Saber_Data\Managed</FrameworkPathOverride>
     </PropertyGroup>
 
