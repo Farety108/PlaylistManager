@@ -2,6 +2,7 @@
 
     <PropertyGroup>
         <TargetFramework>net48</TargetFramework>
+        <ManifestPath Condition="'$(ManifestPath)' == ''">manifest.json</ManifestPath>
         <OutputType>Library</OutputType>
         <LangVersion>9</LangVersion>
         <Nullable>disable</Nullable>
@@ -9,6 +10,13 @@
         <LocalRefsDir Condition="Exists('..\Refs')">..\Refs</LocalRefsDir>
         <BeatSaberDir>$(LocalRefsDir)</BeatSaberDir>
         <AppOutputBase>$(MSBuildProjectDirectory)\</AppOutputBase>
+    </PropertyGroup>
+
+    <PropertyGroup Condition="!Exists('$(BeatSaberDir)\Beat Saber_Data\Managed\Interactable.dll')">
+        <ModernGame>true</ModernGame>
+        <DisableImplicitFrameworkReferences>true</DisableImplicitFrameworkReferences>
+        <DefineConstants>$(DefineConstants);BS_145_OR_NEWER</DefineConstants>
+        <FrameworkPathOverride>$(BeatSaberDir)\Beat Saber_Data\Managed</FrameworkPathOverride>
     </PropertyGroup>
 
     <PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
@@ -27,6 +35,13 @@
         <DisableCopyToPlugins>True</DisableCopyToPlugins>
         <DisableZipRelease>True</DisableZipRelease>
     </PropertyGroup>
+
+    <ItemGroup Condition="'$(ModernGame)' == 'true'">
+      <Reference Include="mscorlib;netstandard;System;System.Core;System.IO.Compression;System.IO.Compression.FileSystem;System.Net.Http">
+        <HintPath>$(FrameworkPathOverride)\%(Identity).dll</HintPath>
+        <Private>False</Private>
+      </Reference>
+    </ItemGroup>
 
     <ItemGroup>
       <Reference Include="0Harmony">
@@ -83,7 +98,7 @@
           <Private>False</Private>
 		  <Publicize>True</Publicize>
       </Reference>
-      <Reference Include="Interactable">
+      <Reference Include="Interactable" Condition="Exists('$(BeatSaberDir)\Beat Saber_Data\Managed\Interactable.dll')">
         <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\Interactable.dll</HintPath>
       </Reference>
       <Reference Include="IPA.Loader">
@@ -156,7 +171,7 @@
 
     <ItemGroup>
         <EmbeddedResource Include="Description.md" />
-        <EmbeddedResource Include="manifest.json" />
+        <EmbeddedResource Include="$(ManifestPath)" LogicalName="PlaylistManager.manifest.json" />
         <EmbeddedResource Include="Icons\*.png" />
         <EmbeddedResource Include="UI\Views\*.bsml" />
     </ItemGroup>

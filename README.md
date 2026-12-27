@@ -20,18 +20,21 @@ Load, Create, Edit, Organize Playlists and Download their Songs in Beat Saber.
 - Download missing songs in playlists
 - Sync some playlists with the internet (example map pools)
 
-## Beat Saber 1.44.1 (PC)
+## Beat Saber for PC
 
-Install BSIPA and the dependencies listed in [manifest.json](PlaylistManager/manifest.json) for this game version. Include both the DLLs in Libs and the manifests in Plugins for BeatSaberPlaylistsLib and SixLabors.ImageSharp.
+Choose your game version on the [v1.7.4 release page](https://github.com/Farety108/PlaylistManager/releases/tag/v1.7.4). Extract one ZIP into the game directory. Install compatible builds of BSIPA, SongCore, BSML, SiraUtil, BeatSaverSharp, System.IO.Compression and System.IO.Compression.FileSystem separately.
 
-Build with the .NET SDK from the repository root in PowerShell.
+The dependency bundles include SixLabors.ImageSharp and BeatSaberPlaylistsLib. Versions 1.42.0–1.44.1 use BeatSaberPlaylistsLib 1.7.2. Later builds use [the 1.7.3 port](https://github.com/Vortex85190/BeatSaberPlaylistsLib-bs147/tree/3984222c60970e545e57626ca91a4c86129f1e40) compiled against each game API. For 1.45.0–1.45.2, PlaylistLevel uses _beatmapBasicDatas instead of _gameplayTypeBeatmapBasicDatas. Version 1.45.3 needs a separate library build even though the plugin itself is shared across 1.45.x.
+
+## Build
+
+Run the following command in PowerShell with the .NET SDK installed. Use your modded game directory with matching dependencies and specify the corresponding game version.
 
 ```powershell
-dotnet build PlaylistManager/PlaylistManager.csproj -c Release "-p:BeatSaberDir=C:\Games\Beat Saber" -p:DisableCopyToGame=true
+./build.ps1 -BeatSaberDir "C:\Games\Beat Saber" -GameVersion 1.47.0
 ```
 
-Replace the example path with your modded game directory. Copy only `PlaylistManager/bin/Release/net48/PlaylistManager.dll` into the game's `Plugins` folder.
-
+The build writes PlaylistManager.dll to PlaylistManager/bin/Release/net48 without installing it.
 ## Usage instructions
 To view instructions on how to access all the features of the mod, [click here.](https://github.com/rithik-b/PlaylistManager/blob/master/Guides/GettingStarted.md)
 

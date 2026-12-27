@@ -18,6 +18,13 @@ namespace PlaylistManager.UI
         private readonly BeatmapDifficultySegmentedControlController _beatmapDifficultySegmentedControlController;
         private readonly SegmentedControl _beatmapDifficultySegmentedControl;
 
+        private string SelectedCharacteristicName =>
+#if BS_145_OR_NEWER
+            _beatmapCharacteristicSegmentedControlController.selectedBeatmapCharacteristic.SerializedName();
+#else
+            _beatmapCharacteristicSegmentedControlController.selectedBeatmapCharacteristic.serializedName;
+#endif
+
         private IPlaylistSong _selectedPlaylistSong;
         private Color32? _originalDifficultyColor = null;
 
@@ -76,7 +83,7 @@ namespace PlaylistManager.UI
 
             if (_selectedPlaylistSong != null && _selectedPlaylistSong.Difficulties != null && _selectedPlaylistSong.Difficulties.Count != 0)
             {
-                var difficultiesToHighlight = _selectedPlaylistSong.Difficulties.FindAll(difficulty => difficulty.Characteristic.Equals(_beatmapCharacteristicSegmentedControlController.selectedBeatmapCharacteristic.serializedName, StringComparison.OrdinalIgnoreCase));
+                var difficultiesToHighlight = _selectedPlaylistSong.Difficulties.FindAll(difficulty => difficulty.Characteristic.Equals(SelectedCharacteristicName, StringComparison.OrdinalIgnoreCase));
                 var availaibleDifficulties = _beatmapDifficultySegmentedControlController._difficulties;
 
                 foreach (var difficulty in difficultiesToHighlight)
@@ -113,7 +120,7 @@ namespace PlaylistManager.UI
                     }
                     var difficulty = new Difficulty();
                     difficulty.BeatmapDifficulty = _beatmapDifficultySegmentedControlController.selectedDifficulty;
-                    difficulty.Characteristic = _beatmapCharacteristicSegmentedControlController.selectedBeatmapCharacteristic.serializedName;
+                    difficulty.Characteristic = SelectedCharacteristicName;
                     _selectedPlaylistSong.AddDifficulty(difficulty);
 
                     var cellToHighlight = difficultyCells[_beatmapDifficultySegmentedControlController.GetClosestDifficultyIndex(_beatmapDifficultySegmentedControlController.selectedDifficulty)];
@@ -146,7 +153,7 @@ namespace PlaylistManager.UI
             {
                 if (_selectedPlaylistSong != null && _selectedPlaylistSong.Difficulties != null && _selectedPlaylistSong.Difficulties.Count != 0)
                 {
-                    var difficulties = _selectedPlaylistSong.Difficulties.FindAll(difficulty => difficulty.Characteristic.Equals(_beatmapCharacteristicSegmentedControlController.selectedBeatmapCharacteristic.serializedName, StringComparison.OrdinalIgnoreCase));
+                    var difficulties = _selectedPlaylistSong.Difficulties.FindAll(difficulty => difficulty.Characteristic.Equals(SelectedCharacteristicName, StringComparison.OrdinalIgnoreCase));
                     return difficulties.Select(d => d.BeatmapDifficulty).Contains(_beatmapDifficultySegmentedControlController.selectedDifficulty);
                 }
                 return false;
